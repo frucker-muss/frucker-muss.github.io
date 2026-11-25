@@ -2493,15 +2493,27 @@
     {
       "id": "lote01-137",
       "thumb": "/assets/img/documentos/lote01-137.jpg",
-      "titulo": "Lote 01 - foto 137",
-      "legenda": "Fotografia do acervo familiar ainda sem identificação. Aguardando marcação dos parentes — toque na foto para apontar quem é quem.",
+      "titulo": "Natal com Vô Augusto e Vó Pina",
+      "legenda": "Natal em família diante da árvore, com Vô Augusto e Vó Pina sentados à frente. Os nomes estão escritos na própria imagem (edição de Paulo R. Rücker); data e local ainda a confirmar pelos parentes.",
       "categoria": "fotos",
-      "tipo": "A identificar",
+      "tipo": "Fotos de Grupo e Eventos",
       "data": null,
       "decada": null,
       "local": null,
       "status": "naoverificado",
-      "pessoas": []
+      "pessoas": [
+        {"genId": "G3-AA", "nome": "Vô Augusto (August Ambros Rücker)"},
+        {"genId": "G3-PS", "nome": "Vó Pina (Philippine Saft Rücker)"},
+        {"genId": null, "nome": "Rudolfo (a confirmar)"},
+        {"genId": null, "nome": "Gertrudes (a confirmar)"},
+        {"genId": null, "nome": "Albano (a confirmar)"},
+        {"genId": null, "nome": "Iris (a confirmar)"},
+        {"genId": null, "nome": "Ilse (a confirmar)"},
+        {"genId": null, "nome": "Alfredo Kayser (a confirmar)"},
+        {"genId": null, "nome": "Hedwig (a confirmar)"},
+        {"genId": null, "nome": "Hildegart (a confirmar)"},
+        {"genId": null, "nome": "Erika (a confirmar)"}
+      ]
     },
     {
       "id": "lote01-138",
