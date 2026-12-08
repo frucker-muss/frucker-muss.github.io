@@ -791,14 +791,19 @@
       "id": "lote01-004",
       "thumb": "/assets/img/documentos/lote01-004.jpg",
       "titulo": "Lote 01 - foto 004",
-      "legenda": "Fotografia do acervo familiar ainda sem identificação. Aguardando marcação dos parentes — toque na foto para apontar quem é quem. Local informado: Estrela, segundo contribuição de Fernando Rücker pelo site (08/12/2026).",
+      "legenda": "Fotografia do acervo familiar ainda sem identificação. Aguardando marcação dos parentes — toque na foto para apontar quem é quem. Local informado: Estrela, segundo contribuição de Fernando Rücker pelo site (08/12/2026). Pessoa reconhecida: Siegmundo Rücker, segundo contribuição de Fernando Rücker pelo site (08/12/2026).",
       "categoria": "fotos",
       "tipo": "A identificar",
       "data": null,
       "decada": null,
       "local": "Estrela",
       "status": "naoverificado",
-      "pessoas": []
+      "pessoas": [
+        {
+          "genId": "G4-15",
+          "nome": "Siegmundo Rücker"
+        }
+      ]
     },
     {
       "id": "lote01-005",
