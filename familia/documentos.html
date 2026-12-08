@@ -259,6 +259,7 @@ description: "Retratos, sepulturas e documentos escritos que sustentam a árvore
       <label class="rkd-sug-rotulo" for="rkdSugNome">Nome de alguém que você reconhece</label>
       <input id="rkdSugNome" type="text" inputmode="text" autocomplete="off" maxlength="80" placeholder="Ex.: Siegmundo Rücker" list="rkdNomesConhecidos">
       <datalist id="rkdNomesConhecidos"></datalist>
+      <p class="rkd-sug-dica">Para mais de um nome, toque em “+ Acrescentar nome” depois de cada um. Se ficar um nome escrito aqui, ele entra junto ao tocar em “Terminei — enviar”.</p>
 
       <p class="rkd-sug-rotulo">Onde foi?</p>
       <div class="rkd-sug-fichas" id="rkdSugLugares"></div>
@@ -914,7 +915,8 @@ function rkdSugPintarLista() {
   }
   if (btnFinalizar) {
     var temContexto = sugContexto && sugContexto.value.trim().length > 0;
-    btnFinalizar.disabled = nomesAtuais.length === 0 && !temContexto && !lugarAtual && !decadaAtual;
+    var temPendente = sugNome && sugNome.value.trim().length > 0;
+    btnFinalizar.disabled = nomesAtuais.length === 0 && !temContexto && !lugarAtual && !decadaAtual && !temPendente;
     btnFinalizar.textContent = nomesAtuais.length > 1
       ? ("Terminei — enviar os " + nomesAtuais.length + " nomes")
       : "Terminei — enviar";
@@ -934,10 +936,17 @@ function rkdSugAcrescentar(nome) {
 }
 
 /* Fecha a contribuição: um código, um e-mail, todos os nomes juntos. */
+/* Nome que ficou escrito na caixa sem tocar em “+ Acrescentar nome”
+   também entra na lista (sem repetir), para não se perder no envio. */
+function rkdSugAbsorverPendente() {
+  if (sugNome && sugNome.value.trim()) rkdSugAcrescentar(sugNome.value);
+}
+
 function rkdSugConfirmar(forcarNaoSei) {
   var item = rkdItemAtual();
   if (!item) return;
   var naoSei = forcarNaoSei === true;
+  if (!naoSei) rkdSugAbsorverPendente();
   var ctx = sugContexto ? sugContexto.value.replace(/\s+\n/g, "\n").trim() : "";
   if (!naoSei && nomesAtuais.length === 0 && !ctx && !lugarAtual && !decadaAtual) return;
   codigoAtual = rkdCodigo(item);
@@ -1017,6 +1026,7 @@ document.getElementById("rkdSugEnviar").addEventListener("click", function() {
   rkdSugAcrescentar(n);
 });
 if (btnFinalizar) btnFinalizar.addEventListener("click", function() { rkdSugConfirmar(false); });
+sugNome.addEventListener("input", function() { rkdSugPintarLista(); });
 if (sugContexto) sugContexto.addEventListener("input", function() {
   rkdSugPintarLista();
   rkdSalvarRascunho();
