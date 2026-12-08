@@ -791,12 +791,12 @@
       "id": "lote01-004",
       "thumb": "/assets/img/documentos/lote01-004.jpg",
       "titulo": "Lote 01 - foto 004",
-      "legenda": "Fotografia do acervo familiar ainda sem identificação. Aguardando marcação dos parentes — toque na foto para apontar quem é quem.",
+      "legenda": "Fotografia do acervo familiar ainda sem identificação. Aguardando marcação dos parentes — toque na foto para apontar quem é quem. Local informado: Estrela, segundo contribuição de Fernando Rücker pelo site (08/12/2026).",
       "categoria": "fotos",
       "tipo": "A identificar",
       "data": null,
       "decada": null,
-      "local": null,
+      "local": "Estrela",
       "status": "naoverificado",
       "pessoas": []
     },
@@ -973,14 +973,19 @@
       "id": "lote01-020",
       "thumb": "/assets/img/documentos/lote01-020.jpg",
       "titulo": "Lote 01 - foto 020",
-      "legenda": "Fotografia do acervo familiar ainda sem identificação. Aguardando marcação dos parentes — toque na foto para apontar quem é quem.",
+      "legenda": "Fotografia do acervo familiar ainda sem identificação. Aguardando marcação dos parentes — toque na foto para apontar quem é quem. Pessoa reconhecida: Liane Beatriz Rücker, segundo contribuição pelo site (09/11/2026, sem nome). Local informado: Estrela. Época informada: década de 1980.",
       "categoria": "fotos",
       "tipo": "A identificar",
       "data": null,
-      "decada": null,
-      "local": null,
+      "decada": "1980",
+      "local": "Estrela",
       "status": "naoverificado",
-      "pessoas": []
+      "pessoas": [
+        {
+          "genId": null,
+          "nome": "Liane Beatriz Rücker (a confirmar)"
+        }
+      ]
     },
     {
       "id": "lote01-021",
@@ -1181,12 +1186,12 @@
       "id": "lote01-038",
       "thumb": "/assets/img/documentos/lote01-038.jpg",
       "titulo": "Lote 01 - foto 038",
-      "legenda": "Fotografia do acervo familiar ainda sem identificação. Aguardando marcação dos parentes — toque na foto para apontar quem é quem.",
+      "legenda": "Fotografia do acervo familiar ainda sem identificação. Aguardando marcação dos parentes — toque na foto para apontar quem é quem. Local informado: Estrela, segundo contribuição de Fernando Rücker pelo site (06/11/2026).",
       "categoria": "fotos",
       "tipo": "A identificar",
       "data": null,
       "decada": null,
-      "local": null,
+      "local": "Estrela",
       "status": "naoverificado",
       "pessoas": []
     },
@@ -1350,14 +1355,19 @@
       "id": "lote01-052",
       "thumb": "/assets/img/documentos/lote01-052.jpg",
       "titulo": "Lote 01 - foto 052",
-      "legenda": "Fotografia do acervo familiar ainda sem identificação. Aguardando marcação dos parentes — toque na foto para apontar quem é quem.",
+      "legenda": "Fotografia do acervo familiar ainda sem identificação. Aguardando marcação dos parentes — toque na foto para apontar quem é quem. Pessoa reconhecida: Paulo Renato Rücker, segundo contribuição pelo site (06/11/2026); posição na foto não indicada.",
       "categoria": "fotos",
       "tipo": "A identificar",
       "data": null,
       "decada": null,
       "local": null,
       "status": "naoverificado",
-      "pessoas": []
+      "pessoas": [
+        {
+          "genId": "G5-PR",
+          "nome": "Paulo Renato Rücker (a confirmar)"
+        }
+      ]
     },
     {
       "id": "lote01-053",
@@ -1597,12 +1607,12 @@
       "id": "lote01-072",
       "thumb": "/assets/img/documentos/lote01-072.jpg",
       "titulo": "Lote 01 - foto 072",
-      "legenda": "Fotografia do acervo familiar ainda sem identificação. Aguardando marcação dos parentes — toque na foto para apontar quem é quem.",
+      "legenda": "Fotografia do acervo familiar ainda sem identificação. Aguardando marcação dos parentes — toque na foto para apontar quem é quem. Local informado: Estrela, em frente ao Foto Rücker, segundo contribuição de Carli Rücker pelo site (06/11/2026).",
       "categoria": "fotos",
       "tipo": "A identificar",
       "data": null,
       "decada": null,
-      "local": null,
+      "local": "Estrela",
       "status": "naoverificado",
       "pessoas": []
     },
@@ -2156,11 +2166,11 @@
       "id": "lote01-122",
       "thumb": "/assets/img/documentos/lote01-122.jpg",
       "titulo": "Lote 01 - foto 122",
-      "legenda": "Fotografia do acervo familiar ainda sem identificação. Aguardando marcação dos parentes — toque na foto para apontar quem é quem.",
+      "legenda": "Fotografia do acervo familiar ainda sem identificação. Aguardando marcação dos parentes — toque na foto para apontar quem é quem. Época informada: década de 1930, segundo contribuição pelo site (06/11/2026, sem nome).",
       "categoria": "fotos",
       "tipo": "A identificar",
       "data": null,
-      "decada": null,
+      "decada": "1930",
       "local": null,
       "status": "naoverificado",
       "pessoas": []
@@ -2441,12 +2451,12 @@
       "id": "lote01-149",
       "thumb": "/assets/img/documentos/lote01-149.jpg",
       "titulo": "Lote 01 - foto 149",
-      "legenda": "Fotografia do acervo familiar ainda sem identificação. Aguardando marcação dos parentes — toque na foto para apontar quem é quem.",
+      "legenda": "Fotografia do acervo familiar ainda sem identificação. Aguardando marcação dos parentes — toque na foto para apontar quem é quem. Local informado: Maratá, segundo contribuição de Carli Rücker pelo site (06/11/2026).",
       "categoria": "fotos",
       "tipo": "A identificar",
       "data": null,
       "decada": null,
-      "local": null,
+      "local": "Maratá",
       "status": "naoverificado",
       "pessoas": []
     },
