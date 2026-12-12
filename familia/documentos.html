@@ -65,7 +65,7 @@ description: "Retratos, sepulturas e documentos escritos que sustentam a árvore
 .rkd-lb-palco{position:relative;flex:1 1 auto;overflow:hidden;display:flex;
   align-items:center;justify-content:center;touch-action:none;cursor:grab;min-height:0;}
 .rkd-lb-palco.arrastando{cursor:grabbing;}
-.rkd-lb-imgwrap{position:relative;display:inline-block;line-height:0;will-change:transform;}
+.rkd-lb-imgwrap{position:relative;display:inline-block;line-height:0;will-change:transform;flex:0 0 auto;min-width:0;min-height:0;}
 .rkd-lb-img{max-width:90vw;max-height:78vh;display:block;user-select:none;-webkit-user-drag:none;}
 .rkd-lb-marcadores{position:absolute;inset:0;pointer-events:none;}
 
@@ -108,7 +108,10 @@ description: "Retratos, sepulturas e documentos escritos que sustentam a árvore
 .rkd-lb-next{right:1rem;}
 
 .rkd-lb-legenda{flex:0 0 auto;text-align:center;color:var(--mudo);font-size:1rem;
-  padding:0.8rem 1.1rem 0.4rem;max-width:640px;margin:0 auto;}
+  padding:0.8rem 1.1rem 0.4rem;max-width:640px;margin:0 auto;
+  /* legenda longa: no máximo ~3 linhas, rola dentro dela mesma e não rouba espaço da foto */
+  box-sizing:border-box;line-height:1.45;width:100%;
+  max-height:calc(4.35em + 1.2rem);overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;}
 
 .rkd-lb-status{display:inline-flex;align-items:center;gap:0.4rem;font-size:0.85rem;color:var(--mudo);
   margin-left:0.6rem;vertical-align:middle;}
@@ -194,6 +197,28 @@ description: "Retratos, sepulturas e documentos escritos que sustentam a árvore
   .rkd-grade{grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:0.7rem;}
   .rkd-lb-titulo{font-size:0.92rem;}
 }
+/* ---------- Tela cheia limpa ---------- */
+.rkd-lightbox:fullscreen{background:var(--verde-profundo);width:100%;height:100%;}
+.rkd-lightbox.rkd-lb-cheia{height:100vh;height:100dvh;}
+.rkd-lightbox.rkd-lb-cheia .rkd-lb-legenda,
+.rkd-lightbox.rkd-lb-cheia .rkd-lb-quem,
+.rkd-lightbox.rkd-lb-cheia .rkd-lb-pessoa-painel,
+.rkd-lightbox.rkd-lb-cheia .rkd-sug{display:none!important;}
+.rkd-lightbox.rkd-lb-cheia .rkd-lb-topo{
+  position:absolute;top:0;right:0;z-index:6;padding:0.6rem;gap:0;
+  background:rgba(30,58,47,.55);border-radius:0 0 0 12px;}
+.rkd-lightbox.rkd-lb-cheia .rkd-lb-titulo{display:none;}
+.rkd-lightbox.rkd-lb-cheia .rkd-lb-acoes .rkd-lb-btn{
+  background:rgba(30,58,47,.7);color:var(--claro);min-height:44px;}
+.rkd-lb-cheia-btn[aria-pressed="true"]{border-color:var(--ouro);color:var(--ouro);}
+
+@media (max-width:480px){
+  .rkd-lb-topo{padding:0.6rem 0.7rem;gap:0.5rem;}
+  .rkd-lb-titulo{min-width:0;flex:1 1 auto;}
+  .rkd-lb-acoes{gap:0.3rem;}
+  .rkd-lb-acoes .rkd-lb-btn{padding:0.3rem 0.5rem;font-size:0.78rem;min-height:44px;white-space:nowrap;}
+}
+
 @media (prefers-reduced-motion:reduce){.rkd *{transition:none!important;}}
 </style>
 
@@ -224,6 +249,7 @@ description: "Retratos, sepulturas e documentos escritos que sustentam a árvore
   <div class="rkd-lb-topo">
     <span class="rkd-lb-titulo" id="rkdLbTitulo"></span>
     <div class="rkd-lb-acoes">
+      <button class="rkd-lb-btn rkd-lb-cheia-btn" id="rkdLbTelaCheia" type="button" aria-pressed="false" title="Ver a imagem em tela cheia">Tela cheia</button>
       <button class="rkd-lb-btn" id="rkdLbReset" type="button" title="Redefinir zoom">100%</button>
       <button class="rkd-lb-btn" id="rkdLbFechar" type="button" aria-label="Fechar">Fechar ✕</button>
     </div>
@@ -511,6 +537,7 @@ var tituloEl = document.getElementById('rkdLbTitulo');
 var legendaEl = document.getElementById('rkdLbLegenda');
 var btnFechar = document.getElementById('rkdLbFechar');
 var btnReset = document.getElementById('rkdLbReset');
+var btnTelaCheia = document.getElementById('rkdLbTelaCheia');
 var btnPrev = document.getElementById('rkdLbPrev');
 var btnNext = document.getElementById('rkdLbNext');
 
@@ -527,6 +554,112 @@ function aplicarTransform() {
   imgWrap.style.transform = 'translate(' + posX + 'px,' + posY + 'px) scale(' + scale + ')';
   btnReset.textContent = Math.round(scale * 100) + '%';
 }
+
+/* Enquadramento automático: a imagem cabe no espaço livre real do palco (sem cortes),
+   sem ultrapassar o limite antigo de 90vw. Limites em pixels mantêm o .rkd-lb-imgwrap
+   exatamente do tamanho da <img> renderizada, então os marcadores (em %) continuam alinhados. */
+function ajustarEnquadramento() {
+  if (!palco || !img) return;
+  var w = palco.clientWidth;
+  var h = palco.clientHeight;
+  if (!w || !h) return;
+  var cheia = lightbox.classList.contains('rkd-lb-cheia');
+  var larguraMax = cheia ? w : Math.min(w, window.innerWidth * 0.9);
+  img.style.maxWidth = Math.floor(larguraMax) + 'px';
+  img.style.maxHeight = Math.floor(h) + 'px';
+}
+
+if (typeof ResizeObserver === 'function') {
+  new ResizeObserver(function() { ajustarEnquadramento(); }).observe(palco);
+}
+window.addEventListener('resize', ajustarEnquadramento);
+img.addEventListener('load', ajustarEnquadramento);
+
+/* ---------- Tela cheia limpa ---------- */
+var telaCheiaNativa = false;
+var ignorarEscapeAte = 0;
+
+function emTelaCheia() {
+  return lightbox.classList.contains('rkd-lb-cheia');
+}
+
+function elementoFullscreen() {
+  return document.fullscreenElement || document.webkitFullscreenElement || null;
+}
+
+function sairFullscreenNativo() {
+  if (!elementoFullscreen()) return;
+  var sair = document.exitFullscreen || document.webkitExitFullscreen;
+  if (!sair) return;
+  try {
+    var p = sair.call(document);
+    if (p && typeof p.catch === 'function') p.catch(function() {});
+  } catch (err) {}
+}
+
+function entrarTelaCheia() {
+  if (emTelaCheia()) return;
+  if (lightbox.classList.contains('rkd-sugerindo') && typeof rkdSugFechar === 'function') rkdSugFechar(true);
+  esconderPessoaPainel();
+  lightbox.classList.add('rkd-lb-cheia');
+  if (btnTelaCheia) {
+    btnTelaCheia.setAttribute('aria-pressed', 'true');
+    btnTelaCheia.textContent = 'Sair da tela cheia';
+    btnTelaCheia.title = 'Sair da tela cheia';
+  }
+  resetZoom();
+  ajustarEnquadramento();
+  /* tela cheia nativa do navegador quando houver; no iPhone/Safari fica só o modo CSS */
+  var pedir = lightbox.requestFullscreen || lightbox.webkitRequestFullscreen;
+  if (pedir && !elementoFullscreen()) {
+    try {
+      var p = pedir.call(lightbox);
+      if (p && typeof p.then === 'function') {
+        p.then(function() { telaCheiaNativa = true; }).catch(function() {});
+      } else if (elementoFullscreen()) {
+        telaCheiaNativa = true;
+      }
+    } catch (err) {}
+  }
+}
+
+function sairTelaCheia(sairNativo) {
+  if (emTelaCheia()) {
+    lightbox.classList.remove('rkd-lb-cheia');
+    if (btnTelaCheia) {
+      btnTelaCheia.setAttribute('aria-pressed', 'false');
+      btnTelaCheia.textContent = 'Tela cheia';
+      btnTelaCheia.title = 'Ver a imagem em tela cheia';
+    }
+    resetZoom();
+  }
+  telaCheiaNativa = false;
+  if (sairNativo !== false && elementoFullscreen() === lightbox) sairFullscreenNativo();
+  ajustarEnquadramento();
+}
+
+function alternarTelaCheia() {
+  if (emTelaCheia()) sairTelaCheia(true);
+  else entrarTelaCheia();
+}
+
+function aoMudarFullscreen() {
+  var fs = elementoFullscreen();
+  if (fs === lightbox) { telaCheiaNativa = true; return; }
+  /* saiu da tela cheia nativa (Esc, gesto ou navegador): volta ao visualizador normal */
+  if (telaCheiaNativa) {
+    telaCheiaNativa = false;
+    if (emTelaCheia()) {
+      sairTelaCheia(false);
+      ignorarEscapeAte = Date.now() + 600;
+    }
+  }
+  ajustarEnquadramento();
+}
+document.addEventListener('fullscreenchange', aoMudarFullscreen);
+document.addEventListener('webkitfullscreenchange', aoMudarFullscreen);
+
+if (btnTelaCheia) btnTelaCheia.addEventListener('click', alternarTelaCheia);
 
 function resetZoom() {
   scale = 1; posX = 0; posY = 0;
@@ -590,6 +723,8 @@ function carregarItem() {
     ' <span class="rkd-lb-status"><i class="rkd-ponto" data-status="' + (item.status || 'naoverificado') + '"></i>' +
     (STATUS_LABEL[item.status] || '') + '</span>';
   legendaEl.textContent = item.legenda || '';
+  legendaEl.scrollTop = 0;
+  ajustarEnquadramento();
   renderizarMarcadores(item);
   rkdSugFechar(true);
   btnPrev.disabled = itens.length <= 1;
@@ -610,6 +745,7 @@ function abrirLightbox(categoria, idx) {
   galAtual = categoria;
   indiceAtual = idx;
   elementoAnterior = document.activeElement;
+  sairTelaCheia(true);
   carregarItem();
   lightbox.setAttribute('aria-hidden', 'false');
   document.body.style.overflow = 'hidden';
@@ -617,6 +753,7 @@ function abrirLightbox(categoria, idx) {
 }
 
 function fecharLightbox() {
+  sairTelaCheia(true);
   lightbox.setAttribute('aria-hidden', 'true');
   document.body.style.overflow = '';
   img.src = '';
@@ -672,7 +809,11 @@ lightbox.addEventListener('click', function(e) {
 
 document.addEventListener('keydown', function(e) {
   if (lightbox.getAttribute('aria-hidden') === 'true') return;
-  if (e.key === 'Escape') fecharLightbox();
+  if (e.key === 'Escape') {
+    if (emTelaCheia()) { sairTelaCheia(true); return; }
+    if (Date.now() < ignorarEscapeAte) { ignorarEscapeAte = 0; return; }
+    fecharLightbox();
+  }
   else if (e.key === 'ArrowLeft') navegar(-1);
   else if (e.key === 'ArrowRight') navegar(1);
   else if (e.key === '+' || e.key === '=') aplicarZoomEm(window.innerWidth / 2, window.innerHeight / 2, clamp(scale * 1.2, 1, 6));
