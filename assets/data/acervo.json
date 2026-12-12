@@ -3023,6 +3023,44 @@
       "local": null,
       "status": "naoverificado",
       "pessoas": []
+    },
+    {
+      "id": "lote03-001",
+      "thumb": "/assets/img/documentos/lote03-001.jpg",
+      "titulo": "Natal em família com Roque Tadeu",
+      "legenda": "Natal em família, com Papai Noel ao lado da árvore. No centro, Roque Tadeu Rücker, de camisa do Internacional e com uma bola debaixo do braço. Atrás do Papai Noel, Cecy Dexheimer Rücker; de verde, Almerinda Terezinha 'Inha' Rücker; de vestido claro, Áurea Filipina 'Pina' Rücker, com a filha Adriane no colo; à direita, Cilo Hummes. Pessoas identificadas por Fernando Rücker (12/12/2026).",
+      "categoria": "fotos",
+      "tipo": "Fotos de Grupo e Eventos",
+      "data": null,
+      "decada": "1970",
+      "local": null,
+      "status": "naoverificado",
+      "pessoas": [
+        {
+          "genId": "G5-RT",
+          "nome": "Roque Tadeu Rücker"
+        },
+        {
+          "genId": "G4-CD",
+          "nome": "Cecy Dexheimer Rücker"
+        },
+        {
+          "genId": "G5-AT",
+          "nome": "Almerinda Terezinha 'Inha' Rücker"
+        },
+        {
+          "genId": "G5-AF",
+          "nome": "Áurea Filipina 'Pina' Rücker"
+        },
+        {
+          "genId": null,
+          "nome": "Adriane Hummes"
+        },
+        {
+          "genId": null,
+          "nome": "Cilo Hummes"
+        }
+      ]
     }
   ]
 }
